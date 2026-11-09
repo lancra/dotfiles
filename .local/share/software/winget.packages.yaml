@@ -322,8 +322,8 @@
   DisplayName: sqlcmd
   Category: Programming
   Tracking: Full
-- Id: Microsoft.SQLServer.OLEDBDriver@winget
-  DisplayName: SQL Server OLE DB Driver
+- Id: Microsoft.SQLServer.OLEDBDriver.19@winget
+  DisplayName: SQL Server OLE DB Driver 19
   Category: Programming
   Tracking: Full
 - Id: Microsoft.SQLServerManagementStudio.22@winget
