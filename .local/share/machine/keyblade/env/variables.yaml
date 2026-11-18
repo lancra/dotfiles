@@ -26,6 +26,7 @@ User:
     - '%LOCALAPPDATA%\Programs\Espanso'
     - '%LOCALAPPDATA%\Programs\Meld'
     - '%LOCALAPPDATA%\PowerToys\bin\'
+    - '%PROGRAMFILES(X86)%\Rico Suter\NSwagStudio\'
 Machine:
   PATH:
     - '%SYSTEMROOT%'
