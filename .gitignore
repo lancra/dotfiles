@@ -77,6 +77,8 @@
 
 # Dotnet Aspire
 /.aspire/bin/
+/.aspire/cache/
+/.aspire/logs/
 
 # Dotnet Tools Outdated
 /.config/dotnet-tools-outdated/appsettings-fulltemplate.json
