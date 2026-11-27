@@ -36,7 +36,9 @@ $unknownModuleLocation = [ordered]@{ Name = 'Unknown'; Path = 'C:\'; Order = 0 }
 $moduleLocations = @(
     [ModuleLocation]::new('User.Core', "$env:USERPROFILE\Documents\PowerShell\Modules", 'User', 1),
     [ModuleLocation]::new('User.Windows', "$env:USERPROFILE\Documents\WindowsPowerShell\Modules", 'User', 1),
-    [ModuleLocation]::new('Application.Core', "$env:PROGRAMFILES\PowerShell\7\Modules", 'Machine', 2),
+
+    # NOTE: This location uses a partial path since the full version is part of the directory name.
+    [ModuleLocation]::new('Application.Core', "$env:PROGRAMFILES\WindowsApps\Microsoft.PowerShell_", 'Machine', 2),
     [ModuleLocation]::new('Application.Windows', "$env:PROGRAMFILES\WindowsPowerShell\Modules", 'Machine', 2),
     [ModuleLocation]::new('System.Windows', "$env:SYSTEMROOT\system32\WindowsPowerShell\v1.0\Modules", 'Machine', 3)
 )
