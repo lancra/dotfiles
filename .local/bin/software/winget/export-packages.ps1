@@ -22,35 +22,54 @@ function New-ConfigPackage {
     [CmdletBinding()]
     param (
         [Parameter(Mandatory)]
-        [string]$Id
+        [string] $Id,
+
+        [Parameter(Mandatory)]
+        [string] $DisplayName,
+
+        [Parameter(Mandatory)]
+        [InstallationScope] $Scope
     )
     process {
         New-Object -TypeName PSObject -Property ([ordered]@{
             Id = $Id
-            DisplayName = ''
-            Category = ''
-            Tracking = ''
+            DisplayName = $DisplayName
+            Scope = $Scope
+            Category = 'Uncategorized'
+            Tracking = [PackageTracking]::Full
         })
     }
 }
 
 $persistedPackages = & "$env:BIN/software/get-installation-definitions.ps1" -Export $exportId
 
-$inMemoryExportPath = "$env:TEMP/winget-packages.$((New-Guid).Guid).json"
-& winget export --output $inMemoryExportPath | Out-Null
-
-$inMemoryPackages = Get-Content -Path $inMemoryExportPath |
-    ConvertFrom-Json |
-    Select-Object -ExpandProperty Sources |
+$inMemoryPackages = @([InstallationScope]::Machine, [InstallationScope]::User) |
     ForEach-Object {
-        $sourceName = $_.SourceDetails.Name
-        $_.Packages |
-            Select-Object -ExpandProperty PackageIdentifier |
+        $scope = $_
+
+        # NOTE: The WinGet list command must be executed as non-elevated since it otherwise identifies some Microsoft Store
+        #       applications as installed in both scopes rather than in the User scope.
+        $lines = & gsudo --integrity medium pwsh -NoProfile -Command "winget list --scope $scope"
+        & "$env:BIN/powershell/parse-table.ps1" -Line $lines |
+            Where-Object -Property Source -NE '' |
             ForEach-Object {
-                New-ConfigPackage -Id "$_@$sourceName"
+                $_ |
+                    Add-Member -MemberType NoteProperty -Name 'Scope' -Value $scope
+                $_
             }
+    } |
+    Group-Object { "$($_.Id)@$($_.Source)" } |
+    ForEach-Object {
+        $scope = [InstallationScope]::Unset
+        $_ |
+            Select-Object -ExpandProperty Group |
+            Select-Object -ExpandProperty Scope -Unique |
+            ForEach-Object {
+                $scope = $scope -bor $_
+            }
+
+        New-ConfigPackage -Id $_.Name -DisplayName $_.Group[0].Name -Scope $scope
     }
-Remove-Item -Path $inMemoryExportPath | Out-Null
 
 $ids = @()
 $ids += $persistedPackages |
@@ -66,11 +85,17 @@ $ids |
         $inMemoryPackage = $inMemoryPackages |
             Where-Object -Property Id -EQ $_
 
-        if ($persistedPackage -and $inMemoryPackage) {
-            $persistedPackage
-        } elseif ($inMemoryPackage) {
-            $inMemoryPackage
+        if (-not $inMemoryPackage) {
+            return
         }
+
+        if ($persistedPackage) {
+            $inMemoryPackage.DisplayName = $persistedPackage.DisplayName
+            $inMemoryPackage.Category = $persistedPackage.Category
+            $inMemoryPackage.Tracking = $persistedPackage.Tracking
+        }
+
+        $inMemoryPackage
     } |
     ForEach-Object {
         $id = [InstallationId]::new($_.Id, $exportId)

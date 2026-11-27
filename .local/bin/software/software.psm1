@@ -39,6 +39,14 @@ class InstallationId {
     }
 }
 
+[Flags()]
+enum InstallationScope {
+    Unset = 0
+    Machine = 1
+    User = 2
+    Both = 3
+}
+
 class Installation {
     [InstallationId] $Id
     [System.Collections.IDictionary] $Metadata
