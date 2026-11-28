@@ -129,6 +129,7 @@ powershell,modules.system,NetworkConnectivityStatus
 powershell,modules.system,NetworkSwitchManager
 powershell,modules.system,NetworkTransition
 powershell,modules.system,OsConfiguration
+powershell,modules.system,OSLicense
 powershell,modules.system,PackageManagement
 powershell,modules.system,PcsvDevice
 powershell,modules.system,PersistentMemory
@@ -155,6 +156,7 @@ powershell,modules.system,StorageBusCache
 powershell,modules.system,TLS
 powershell,modules.system,TroubleshootingPack
 powershell,modules.system,TrustedPlatformModule
+powershell,modules.system,UOPProviders
 powershell,modules.system,VMDirectStorage
 powershell,modules.system,VpnClient
 powershell,modules.system,Wdac

@@ -185,6 +185,9 @@
 - Id: OsConfiguration
   Shell: Both
   Locations: System.Windows
+- Id: OSLicense
+  Shell: Windows
+  Locations: System.Windows
 - Id: PackageManagement
   Shell: Both
   Locations:
@@ -276,6 +279,9 @@
   Locations: System.Windows
 - Id: UEV
   Shell: Both
+  Locations: System.Windows
+- Id: UOPProviders
+  Shell: Windows
   Locations: System.Windows
 - Id: VMDirectStorage
   Shell: Windows
