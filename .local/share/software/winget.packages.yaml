@@ -2,6 +2,10 @@
   DisplayName: 7zip
   Category: File System
   Tracking: Full
+- Id: 9MW3CMW8JKSD@msstore
+  DisplayName: Microsoft Rewards
+  Category: Utility
+  Tracking: Full
 - Id: 9WZDNCRDMDM3@msstore
   DisplayName: NuGet Package Explorer
   Category: Programming
