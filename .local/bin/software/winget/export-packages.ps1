@@ -105,5 +105,5 @@ $ids |
             Tracking = $_.Tracking
         }
 
-        [Installation]::new($id, $metadata)
+        [Installation]::new($id, $metadata, $_.Scope)
     }

@@ -19,7 +19,8 @@ $inMemoryInstallations = $Exports |
     Sort-Object -Property @(
         @{ Expression = { $_.Id.Provider } },
         @{ Expression = { $_.Id.Export } },
-        @{ Expression = { $_.Id.Value } }
+        @{ Expression = { $_.Id.Value } },
+        'Scope'
     )
 
 $persistedInstallations = @()
@@ -41,7 +42,8 @@ $Exports |
             Select-Object -Property @(
                 @{ Name = 'Provider'; Expression = { $_.Id.Provider }},
                 @{ Name = 'Export'; Expression = { $_.Id.Export }},
-                @{ Name = 'Id'; Expression = { $_.Id.Value }}
+                @{ Name = 'Id'; Expression = { $_.Id.Value }},
+                @{ Name = 'Scope'; Expression = { $_.Scope }}
             ) |
             Where-Object {
                 $_.Provider -eq $targetExport.Id.Provider -and

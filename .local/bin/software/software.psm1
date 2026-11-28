@@ -50,10 +50,18 @@ enum InstallationScope {
 class Installation {
     [InstallationId] $Id
     [System.Collections.IDictionary] $Metadata
+    [InstallationScope] $Scope
 
     Installation([InstallationId] $id, [System.Collections.IDictionary] $metadata) {
         $this.Id = $id
         $this.Metadata = $metadata
+        $this.Scope = [InstallationScope]::User
+    }
+
+    Installation([InstallationId] $id, [System.Collections.IDictionary] $metadata, [InstallationScope] $scope) {
+        $this.Id = $id
+        $this.Metadata = $metadata
+        $this.Scope = $scope
     }
 }
 
