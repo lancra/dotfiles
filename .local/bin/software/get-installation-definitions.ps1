@@ -1,3 +1,5 @@
+using module ./software.psm1
+
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
