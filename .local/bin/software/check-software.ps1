@@ -233,16 +233,14 @@ process {
         Write-Output ''
         $upgradeCounter = 1
         $upgradeTotal = $automatedUpgrades -is [array] ? $automatedUpgrades.Length : 1
+
         $automatedUpgrades |
             ForEach-Object {
                 $exportId = "$($_.Id.Provider).$($_.Id.Export)"
                 Write-Output "${exportId}: Updating $($_.Id.Value) ($upgradeCounter/$upgradeTotal)."
 
                 $scriptPath = & $PSScriptRoot/get-export-script.ps1 -Id $exportId -Update
-
-                if (-not $DryRun) {
-                    & $scriptPath -Id $_.Id.Value
-                }
+                & $PSScriptRoot/invoke-installation-script.ps1 -Id $_.Id -Script $scriptPath -DryRun:$DryRun
 
                 $upgradeCounter++
             }

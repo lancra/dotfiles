@@ -88,10 +88,7 @@ $targetIds |
         } else {
             Write-Output "${exportId}: Installing $($targetId.Value) ($installCounter/$installTotal)."
             $scriptPath = & $PSScriptRoot/get-export-script.ps1 -Id $exportId -Install
-
-            if (-not $DryRun) {
-                & $scriptPath -Id $targetId.Value
-            }
+            & $PSScriptRoot/invoke-installation-script.ps1 -Id $_.Id -Script $scriptPath -DryRun:$DryRun
         }
 
         $installCounter++
