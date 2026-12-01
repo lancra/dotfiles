@@ -29,5 +29,8 @@ if ($installationScope -ne [InstallationScope]::Unset -and
 if ($DryRun) {
     Write-Output "& $command"
 } else {
+    $stopwatch = [System.Diagnostics.Stopwatch]::StartNew()
     Invoke-Command -ScriptBlock $command
+    $stopwatch.Stop()
+    Write-Output "Completed in $($stopwatch.Elapsed.ToString('mm\:ss\.fff'))."
 }
