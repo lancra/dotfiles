@@ -13,17 +13,13 @@ param(
 
 $installationScope = & $PSScriptRoot/get-installation-scope.ps1 -Id $Id
 
+$command = [scriptblock]::Create("$Script -Id $($Id.Value)")
+
 $windowsPrincipal = New-Object System.Security.Principal.WindowsPrincipal(
     [System.Security.Principal.WindowsIdentity]::GetCurrent())
-$executionScope = $windowsPrincipal.IsInRole([System.Security.Principal.WindowsBuiltInRole]::Administrator) `
-    ? ([InstallationScope]::Machine) `
-    : ([InstallationScope]::User)
-
-$command = [scriptblock]::Create("$Script -Id $($Id.Value)")
-if ($installationScope -ne [InstallationScope]::Unset -and
-    ($executionScope -band $installationScope) -eq [InstallationScope]::Unset) {
-    $integrity = $installationScope -eq [InstallationScope]::Machine ? 'high' : 'medium'
-    $command = [scriptblock]::Create("gsudo --integrity $integrity pwsh -NoProfile -File '$command'")
+if ($windowsPrincipal.IsInRole([System.Security.Principal.WindowsBuiltInRole]::Administrator) -and
+    $installationScope -eq [InstallationScope]::User) {
+    $command = [scriptblock]::Create("gsudo --integrity medium pwsh -NoProfile -File '$command'")
 }
 
 if ($DryRun) {
