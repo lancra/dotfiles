@@ -9,8 +9,8 @@ if (-not [string]::IsNullOrEmpty($Image.Namespace)) {
     $fullRepository = "$($Image.Namespace)/$fullRepository"
 }
 
-$cacheFileName = $fullRepository.Replace('/', '-')
-$cacheFilePath = "$env:XDG_CACHE_HOME/image-digests/$($Image.Registry)/$cacheFileName.json"
+$cacheFilePath = & "$PSScriptRoot/get-remote-digest-cache-location.ps1" -Registry $Image.Registry -Repository $fullRepository
+
 if (-not (Test-Path -Path $cacheFilePath)) {
     & "$PSScriptRoot/cache-digests-from-registry.ps1" -Registry $Image.Registry -Repository $fullRepository
 }

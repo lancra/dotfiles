@@ -159,11 +159,12 @@ Get-Tags -Token $token |
         $tagsByDigest[$_.Digest] += ,$_.Tag
     }
 
-$cacheDirectoryPath = "$env:XDG_CACHE_HOME/image-digests/$Registry"
+$cacheFilePath = & "$PSScriptRoot/get-remote-digest-cache-location.ps1" -Registry $Registry -Repository $Repository
+
+$cacheDirectoryPath = [System.IO.Path]::GetDirectoryName($cacheFilePath)
 New-Item -ItemType Directory -Path $cacheDirectoryPath -ErrorAction SilentlyContinue |
     Out-Null
 
-$cacheFileName = $Repository.Replace('/', '-')
 $tagsByDigest |
     ConvertTo-Json |
-    Set-Content -Path "$cacheDirectoryPath/$cacheFileName.json"
+    Set-Content -Path $cacheFilePath
