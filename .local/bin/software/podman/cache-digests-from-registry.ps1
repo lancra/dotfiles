@@ -146,6 +146,7 @@ Get-Tags -Token $token |
             Digest = $digest
         }
     } |
+    Sort-Object -CaseSensitive -Property Digest, Tag |
     ForEach-Object {
         if (-not $tagsByDigest.ContainsKey($_.Digest)) {
             $tagsByDigest[$_.Digest] = @()
