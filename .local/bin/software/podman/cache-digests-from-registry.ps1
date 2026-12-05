@@ -96,53 +96,25 @@ function Get-RepositoryTagDigest {
         [string] $Token
     )
     process {
-        $getDockerManifestCommandArguments = @{
+        $getImageMetadataCommandArguments = @{
             Url = $Url
             Token = $Token
             Option = @(
+                "--head",
+                "--write-out '%{header_json}'",
+                "--out-null",
                 "--header 'Accept: application/vnd.docker.distribution.manifest.v2+json'",
-                "--write-out '{`"metadata`":%{json},`"headers`":%{header_json}}'",
-                "--out-null"
-            )
-        }
-
-        $getDockerManifestCommand = New-CurlCommand @getDockerManifestCommandArguments
-        $dockerManifestResponse = Invoke-Command -ScriptBlock $getDockerManifestCommand |
-            ConvertFrom-Json
-
-        $dockerManifestStatusCode = $dockerManifestResponse |
-            Select-Object -ExpandProperty 'metadata' |
-            Select-Object -ExpandProperty 'http_code'
-        if ($dockerManifestStatusCode -eq 200) {
-            return $dockerManifestResponse |
-                Select-Object -ExpandProperty 'headers' |
-                Select-Object -ExpandProperty 'docker-content-digest'
-        }
-
-        $responsePath = "$([System.IO.Path]::GetTempFileName()).json"
-        $getOciImageIndexCommandArguments = @{
-            Url = $Url
-            Token = $Token
-            Option = @(
+                "--header 'Accept: application/vnd.docker.distribution.manifest.list.v2+json'",
                 "--header 'Accept: application/vnd.oci.image.index.v1+json'",
-                "--output '$responsePath'"
+                "--header 'Accept: application/vnd.oci.image.manifest.v1+json'"
             )
         }
 
-        $getOciImageIndexCommand = New-CurlCommand @getOciImageIndexCommandArguments
-        Invoke-Command -ScriptBlock $getOciImageIndexCommand
-
-        $digestResponse = & sha256sum $responsePath
-        Remove-Item -Path $responsePath
-
-        $digestGroupName = 'digest'
-        $digest = $digestResponse |
-            Select-String -Pattern "\\(?<$digestGroupName>.*?) \*.*" |
-            Select-Object -ExpandProperty Matches |
-            Select-Object -ExpandProperty Groups |
-            Where-Object -Property Name -EQ $digestGroupName |
-            Select-Object -ExpandProperty Value
-        return "sha256:$digest"
+        $getImageMetadataCommand = New-CurlCommand @getImageMetadataCommandArguments
+        $imageMetadataResponse = Invoke-Command -ScriptBlock $getImageMetadataCommand |
+            ConvertFrom-Json
+        return $imageMetadataResponse |
+            Select-Object -ExpandProperty 'docker-content-digest'
     }
 }
 
