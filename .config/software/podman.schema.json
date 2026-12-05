@@ -48,7 +48,12 @@
       "title": "Podman Image",
       "description": "Represents a container image referenced by Podman.",
       "type": "object",
-      "properties": {}
+      "properties": {
+        "immutableTagCheck": {
+          "description": "The PowerShell expression that can be used to verify whether the tag digest is expected to be constant.",
+          "type": "string"
+        }
+      }
     }
   },
   "type": "object",

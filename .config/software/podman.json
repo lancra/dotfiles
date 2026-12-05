@@ -23,5 +23,9 @@
       "digestStorage": "cache"
     }
   ],
-  "images": {}
+  "images": {
+    "mcr.microsoft.com/azuredataexplorer/kustainer-linux": {
+      "immutableTagCheck": "$_ -match '[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}\\..*'"
+    }
+  }
 }

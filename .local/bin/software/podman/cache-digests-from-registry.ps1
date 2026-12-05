@@ -133,13 +133,33 @@ if ($registryDefinition.Authentication) {
     $token = & "$PSScriptRoot/get-$($registryDefinition.ScriptName)-token.ps1" -Repository $Repository
 }
 
+$imageDefinition = & "$PSScriptRoot/get-image-definition.ps1" -Registry $Registry -Repository $Repository
+
+$cacheFilePath = & "$PSScriptRoot/get-remote-digest-cache-location.ps1" -Registry $Registry -Repository $Repository
+$cachedTagLookup = New-Object -TypeName System.Collections.Hashtable -ArgumentList ([System.StringComparer]::Ordinal)
+(Get-Content -Path $cacheFilePath | ConvertFrom-Json).PSObject.Properties |
+    ForEach-Object {
+        $digest = $_.Name
+        @($_.Value) |
+            ForEach-Object {
+                $cachedTagLookup.Add($_, $digest)
+            }
+    }
+
 Get-Tags -Token $token |
     Select-Object -Property $tagProperties |
     ForEach-Object -ThrottleLimit 25 -Parallel {
-        ${function:New-CurlCommand} = $using:newCurlCommandFunction
-        ${function:Get-RepositoryTagDigest} = $using:getRepositoryTagDigestFunction
-
-        $digest = Get-RepositoryTagDigest -Url $_.Url -Token $using:token
+        $image = $using:imageDefinition
+        $tagLookup = $using:cachedTagLookup
+        if ($image.ImmutableTagCheck -and
+            ($_.Tag | Where-Object { $image.ImmutableTagCheck | Invoke-Expression }) -and
+            $tagLookup.ContainsKey($_.Tag)) {
+            $digest = $tagLookup[$_.Tag]
+        } else {
+            ${function:New-CurlCommand} = $using:newCurlCommandFunction
+            ${function:Get-RepositoryTagDigest} = $using:getRepositoryTagDigestFunction
+            $digest = Get-RepositoryTagDigest -Url $_.Url -Token $using:token
+        }
 
         [pscustomobject]@{
             Tag = $_.Tag
@@ -158,8 +178,6 @@ Get-Tags -Token $token |
 
         $tagsByDigest[$_.Digest] += ,$_.Tag
     }
-
-$cacheFilePath = & "$PSScriptRoot/get-remote-digest-cache-location.ps1" -Registry $Registry -Repository $Repository
 
 $cacheDirectoryPath = [System.IO.Path]::GetDirectoryName($cacheFilePath)
 New-Item -ItemType Directory -Path $cacheDirectoryPath -ErrorAction SilentlyContinue |
