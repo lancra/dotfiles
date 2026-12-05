@@ -135,7 +135,7 @@ if ($registryDefinition.Authentication) {
 
 Get-Tags -Token $token |
     Select-Object -Property $tagProperties |
-    ForEach-Object -Parallel {
+    ForEach-Object -ThrottleLimit 25 -Parallel {
         ${function:New-CurlCommand} = $using:newCurlCommandFunction
         ${function:Get-RepositoryTagDigest} = $using:getRepositoryTagDigestFunction
 
