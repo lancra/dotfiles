@@ -43,6 +43,12 @@
         "authentication",
         "digestStorage"
       ]
+    },
+    "image": {
+      "title": "Podman Image",
+      "description": "Represents a container image referenced by Podman.",
+      "type": "object",
+      "properties": {}
     }
   },
   "type": "object",
@@ -52,10 +58,18 @@
       "type": "array",
       "items": {
         "$ref": "#/definitions/registry"
+      },
+      "images": {
+        "description": "",
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/definitions/image"
+        }
       }
     }
   },
   "required": [
-    "registries"
+    "registries",
+    "images"
   ]
 }

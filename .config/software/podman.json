@@ -22,5 +22,6 @@
       "authentication": false,
       "digestStorage": "cache"
     }
-  ]
+  ],
+  "images": {}
 }
