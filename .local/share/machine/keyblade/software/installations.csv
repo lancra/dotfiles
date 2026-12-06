@@ -76,6 +76,7 @@ pip,packages,pytest,User
 pip,packages,sqlfluff,User
 pip,packages,yamllint,User
 podman,images,docker.io/oxsecurity/megalinter-dotnet:latest,User
+podman,images,mcr.microsoft.com/azuredataexplorer/kustainer-linux:latest,User
 podman,images,mcr.microsoft.com/mssql/server:2025-latest,User
 powershell,modules.system,AppBackgroundTask,User
 powershell,modules.system,Appx,User
