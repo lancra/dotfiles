@@ -9,7 +9,7 @@
   "files.autoSave": "off",
   "files.hotExit": "onExitAndWindowClose",
   "notebook.lineNumbers": "on",
-  "powershell.powerShellDefaultVersion": "PowerShell (x64)",
+  "powershell.powerShellDefaultVersion": "PowerShell (Store)",
   "search.useIgnoreFiles": true,
   "search.useParentIgnoreFiles": true,
   "workbench.editor.useModal": "off",
