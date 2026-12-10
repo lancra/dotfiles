@@ -156,6 +156,11 @@
       "command": "$env:BIN/github/open-issue.ps1",
       "bash": false
     },
+    "ghs": {
+      "group": "GitHub",
+      "command": "$env:BIN/github/search.ps1",
+      "bash": false
+    },
     "jqf": {
       "group": "JSON",
       "command": "Set-Content -Path \"$(#{0})\" -Value (jq '.' \"$(#{0})\")",
