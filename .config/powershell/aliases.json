@@ -191,6 +191,11 @@
       "command": "$env:BIN/open-online-help.ps1",
       "bash": false
     },
+    "there": {
+      "group": "PowerShell",
+      "command": "$env:BIN/powershell/get-executable-location.ps1",
+      "bash": false
+    },
     "ml": {
       "group": "Programming",
       "command": "podman run --platform 'linux/amd64' --rm --volume \"${PWD}:/tmp/lint:rw\" 'oxsecurity/megalinter-dotnet:latest'",
