@@ -19,6 +19,9 @@ The organizations to limit the search to.
 .PARAMETER Repository
 The repositories to limit the search to.
 
+For any values that are prefixed with a colon, the colon is replaced by the
+value of the GITHUB_REPOSITORY_PREFIX environment variable.
+
 .PARAMETER Path
 The paths to limit the search to.
 
@@ -131,7 +134,13 @@ function Join-QueryTokenString {
 
 $qualifiedRepositories = $Repository |
     ForEach-Object {
-        $RepositoryPrefix + $_
+        $repository = $_
+
+        if ($repository.Substring(0, 1) -eq ':') {
+            $repository = "$env:GITHUB_REPOSITORY_PREFIX$($repository.Substring(1))"
+        }
+
+        $RepositoryPrefix + $repository
     }
 
 $query = Join-QueryTokenString -TokenString @(
