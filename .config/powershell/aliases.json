@@ -251,6 +251,11 @@
       "command": "Get-ChildItem -Path #{0} | ForEach-Object { code $_ }",
       "bash": true
     },
+    "oc": {
+      "group": "Visual Studio Code",
+      "command": "& code .",
+      "bash": true
+    },
     "vscs": {
       "group": "Visual Studio Code",
       "command": "$env:BIN/vscode/generate-settings.ps1",
