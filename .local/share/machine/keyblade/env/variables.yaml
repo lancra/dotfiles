@@ -1,6 +1,5 @@
 User:
   DOTNET_ROOT: '%LOCALAPPDATA%\dotnetup\dotnet'
-  NVM_SYMLINK: 'C:\nvm4w\nodejs'
   PATH:
     - '%LOCALAPPDATA%\Microsoft\WinGet\Links'
     - '%LOCALAPPDATA%\Microsoft\WinGet\Packages\lycheeverse.lychee_Microsoft.Winget.Source_8wekyb3d8bbwe\lychee-x86_64-pc-windows-msvc'
@@ -16,7 +15,6 @@ User:
     - '%DEVUSERPROFILE%\go\bin'
     - '%APPDATA%\npm'
     - '%LOCALAPPDATA%\Author Software\nvm'
-    - 'C:\nvm4w\nodejs'
     - '%LOCALAPPDATA%\Programs\Podman\'
     - '%LOCALAPPDATA%\Programs\MiKTeX\miktex\bin\x64\'
     - '%LOCALAPPDATA%\Python\bin'
