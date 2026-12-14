@@ -138,6 +138,14 @@
   DisplayName: Go
   Category: Programming
   Tracking: Full
+- Id: Google.Antigravity@winget
+  DisplayName: Antigravity
+  Category: Programming
+  Tracking: Full
+- Id: Google.AntigravityCLI@winget
+  DisplayName: Antigravity CLI
+  Category: Programming
+  Tracking: Full
 - Id: Google.Chrome@winget
   DisplayName: Google Chrome
   Category: Web

@@ -59,7 +59,6 @@ go,packages,github.com/liderman/leveldb-cli,User
 go,packages,github.com/mikefarah/yq/v4,User
 go,packages,github.com/tomnomnom/gron,User
 npm,packages,@angular/cli,User
-npm,packages,@google/gemini-cli,User
 npm,packages,@openapitools/openapi-generator-cli,User
 npm,packages,@stoplight/spectral-cli,User
 npm,packages,cspell,User
@@ -283,6 +282,8 @@ winget,packages,GnuPG.GnuPG@winget,Machine
 winget,packages,GnuPG.Gpg4win@winget,Machine
 winget,packages,GnuWin32.Make@winget,Machine
 winget,packages,GoLang.Go@winget,Machine
+winget,packages,Google.Antigravity@winget,User
+winget,packages,Google.AntigravityCLI@winget,User
 winget,packages,Google.Chrome@winget,Machine
 winget,packages,Google.QuickShare@winget,Machine
 winget,packages,Graphviz.Graphviz@winget,Machine
