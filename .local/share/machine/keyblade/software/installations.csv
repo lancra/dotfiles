@@ -10,6 +10,7 @@ cargo,crates,https://crates.io/crates/cargo-update,User
 cargo,crates,https://crates.io/crates/cargo-watch,User
 cargo,crates,https://crates.io/crates/content_inspector,User
 cargo,crates,https://crates.io/crates/git-task,User
+cargo,crates,https://crates.io/crates/jscpd,User
 cargo,crates,https://crates.io/crates/mergiraf,User
 cargo,crates,https://crates.io/crates/qrrs,User
 cargo,crates,https://crates.io/crates/rustlings,User

@@ -26,6 +26,9 @@
 - Id: https://crates.io/crates/git-task
   Name: git-task
   Description: Local-first task manager/bug tracker within your git repository which can sync issues with remote sources.
+- Id: https://crates.io/crates/jscpd
+  Name: jscpd
+  Description: Copy/paste detector — fast Rust-based CLI for code duplication detection
 - Id: https://crates.io/crates/mergiraf
   Name: mergiraf
   Description: A syntax-aware merge driver for Git
