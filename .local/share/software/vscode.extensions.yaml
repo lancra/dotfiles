@@ -62,10 +62,6 @@
   Uuid: 0be0c393-8fd2-4ff8-9c13-e2789b45fc59
   DisplayName: MinifyAll
   Description: Minifier for JSON, CSS, HTML, XML, TWIG, LESS, SASS, SCSS, JavaScript, JSONC, and JavaScriptReact(testing). Compressor of files and folders. You will love its simplicity!
-- Id: kamikillerto.vscode-colorize
-  Uuid: 445ba381-f232-4150-9056-d790bd76d698
-  DisplayName: colorize
-  Description: A vscode extension to help visualize css colors in files.
 - Id: mechatroner.rainbow-csv
   Uuid: 3792588c-3d35-442d-91ea-fe6a755e8155
   DisplayName: Rainbow CSV
