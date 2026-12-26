@@ -1,5 +1,7 @@
-[CmdletBinding(SupportsShouldProcess)]
-param()
+[CmdletBinding()]
+param(
+    [switch] $Execute
+)
 
 function Get-GitHubFileContent {
     [CmdletBinding()]
@@ -38,14 +40,14 @@ $ports |
             $remoteContent = Get-GitHubFileContent -Repository $_.repository -Path $_.source
             $remotePath = [System.IO.Path]::GetTempFileName()
             $remoteContent |
-                Set-Content -Path $remotePath -WhatIf:$false
+                Set-Content -Path $remotePath
 
             & git diff --exit-code --no-patch --no-index -- $_.file $remotePath
             $hasChanges = $LASTEXITCODE -ne 0
         }
         finally {
             if ($remotePath) {
-                Remove-Item -Path $remotePath -WhatIf:$false | Out-Null
+                Remove-Item -Path $remotePath | Out-Null
             }
         }
 
@@ -59,7 +61,7 @@ $ports |
             return
         }
 
-        if ($PSCmdlet.ShouldProcess($_.file, 'Set-Content')) {
+        if ($Execute) {
             Set-Content -Path $_.file -Value $remoteContent
         }
     }
