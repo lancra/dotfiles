@@ -24,8 +24,15 @@ function Get-GitHubFileContent {
     }
 }
 
-Get-Content -Path "$env:XDG_CONFIG_HOME/catppuccin/configuration.json" |
-    ConvertFrom-Json |
+$ports = Get-Content -Path "$env:XDG_CONFIG_HOME/catppuccin/configuration.json" |
+    ConvertFrom-Json
+
+$maximumPortNameLength = $ports |
+    ForEach-Object { "$($_.name): " } |
+    Measure-Object -Property Length -Maximum |
+    Select-Object -ExpandProperty Maximum
+
+$ports |
     ForEach-Object {
         try {
             $remoteContent = Get-GitHubFileContent -Repository $_.repository -Path $_.source
@@ -42,12 +49,16 @@ Get-Content -Path "$env:XDG_CONFIG_HOME/catppuccin/configuration.json" |
             }
         }
 
+        $status = $hasChanges `
+            ? "$($PSStyle.Foreground.BrightRed)Outdated$($PSStyle.Reset)" `
+            : "$($PSStyle.Foreground.BrightGreen)  Latest$($PSStyle.Reset)"
+        $output = "$($_.name): ".PadRight($maximumPortNameLength, ' ') + $status
+        Write-Output $output
+
         if (-not $hasChanges) {
-            Write-Output "$($PSStyle.Foreground.BrightGreen)No changes found for $($_.name).$($PSStyle.Reset)"
             return
         }
 
-        Write-Output "$($PSStyle.Foreground.BrightRed)Changes found for $($_.name).$($PSStyle.Reset)"
         if ($PSCmdlet.ShouldProcess($_.file, 'Set-Content')) {
             Set-Content -Path $_.file -Value $remoteContent
         }
