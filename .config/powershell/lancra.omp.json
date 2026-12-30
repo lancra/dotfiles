@@ -27,7 +27,7 @@
           "type": "session"
         },
         {
-          "properties": {
+          "options": {
             "folder_icon": "\uf115",
             "style": "full"
           },
@@ -39,7 +39,7 @@
           "type": "path"
         },
         {
-          "properties": {
+          "options": {
             "always_enabled": true
           },
           "style": "powerline",
@@ -61,11 +61,6 @@
           "type": "dotnet"
         },
         {
-          "properties": {
-            "fetch_stash_count": true,
-            "fetch_status": true,
-            "fetch_upstream_icon": true
-          },
           "style": "powerline",
           "template": " {{ .UpstreamIcon }}{{ if .UpstreamIcon }} {{ end }}{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} \uf692 {{ .StashCount }}{{ end }} ",
           "foreground": "#000000",
@@ -86,7 +81,7 @@
       "alignment": "right",
       "segments": [
         {
-          "properties": {
+          "options": {
             "always_enabled": true,
             "style": "austin"
           },
@@ -99,7 +94,7 @@
           "invert_powerline": true
         },
         {
-          "properties": {
+          "options": {
             "time_format": "15:04:05"
           },
           "style": "powerline",
