@@ -63,6 +63,8 @@ param(
     [switch] $IncludeBuild
 )
 
+Set-StrictMode -Version Latest
+
 function Show-ScriptMessage {
     [CmdletBinding(DefaultParameterSetName = 'Standard')]
     param(
