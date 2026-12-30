@@ -63,72 +63,26 @@ param(
     [switch] $IncludeBuild
 )
 
-enum ScriptMessageLevel {
-    Standard
-    Warning
-    Critical
-}
-
-class ScriptMessage {
-    [string] $Content
-    [ScriptMessageLevel] $Level
-
-    ScriptMessage([string] $content, [ScriptMessageLevel] $level) {
-        $this.Content = $content
-        $this.Level = $level
-    }
-}
-
 function Show-ScriptMessage {
     [CmdletBinding(DefaultParameterSetName = 'Standard')]
     param(
-        [Parameter(Mandatory, ParameterSetName = 'Standard')]
-        [Parameter(Mandatory, ParameterSetName = 'Warning')]
-        [Parameter(Mandatory, ParameterSetName = 'Critical')]
+        [Parameter(Mandatory)]
         [string] $Message,
 
         [Parameter(ParameterSetName = 'Warning')]
         [switch] $Warning,
 
         [Parameter(ParameterSetName = 'Critical')]
-        [switch] $Critical,
-
-        [Parameter(Mandatory, ParameterSetName = 'InputObject')]
-        [ScriptMessage] $InputObject
+        [switch] $Critical
     )
-    begin {
-        function Get-AnsiForegroundCode {
-            [CmdletBinding()]
-            [OutputType([int])]
-            param(
-                [Parameter(Mandatory)]
-                [string] $Name
-            )
-            begin {
-                $defaultAnsiForegroundCode = 39
-                $brightRedAnsiForegroundCode = 91
-                $brightYellowAnsiForegroundCode = 93
-            }
-            process {
-                switch ($Name) {
-                    'Warning' { $brightYellowAnsiForegroundCode }
-                    'Critical' { $brightRedAnsiForegroundCode }
-                    default { $defaultAnsiForegroundCode }
-                }
-            }
-        }
-    }
     process {
-        $displayMessage = $Message
-        $ansiForegroundCode = switch ($PSCmdlet.ParameterSetName) {
-            'InputObject' {
-                $displayMessage = $InputObject.Content
-                Get-AnsiForegroundCode -Name $InputObject.Level
-            }
-            default { Get-AnsiForegroundCode -Name $PSCmdlet.ParameterSetName }
+        $textStyle = switch ($PSCmdlet.ParameterSetName) {
+            'Warning' { $PSStyle.Foreground.BrightYellow }
+            'Critical' { $PSStyle.Foreground.BrightRed }
+            default { $PSStyle.Reset }
         }
 
-        Write-Host "`e[${ansiForegroundCode}m$displayMessage`e[${defaultForegroundCode}m"
+        Write-Host ($textStyle + $Message + $PSStyle.Reset)
     }
 }
 
@@ -212,23 +166,22 @@ function New-DotnetToolScript {
     }
 }
 
-$invalidActionMessage = "The provided '$Action' action is not supported."
+$invalidKeyMessageFormat = "The provided '{0}' action is not supported."
 
-function Get-ScriptHelp {
+function Show-ScriptHelp {
     [CmdletBinding()]
-    [OutputType([ScriptMessage])]
     param(
         [Parameter()]
-        [string] $Action
+        [string] $HelpAction
     )
     begin {
-        $boldFormat = "`e[1m{0}`e[22m"
-        $underlineFormat = "`e[4m{0}`e[24m"
+        $boldFormat = "$($PSStyle.Bold){0}$($PSStyle.BoldOff)"
+        $underlineFormat = "$($PSStyle.Underline){0}$($PSStyle.UnderlineOff)"
     }
     process {
         $messageBuilder = [System.Text.StringBuilder]::new()
 
-        if (-not $Action) {
+        if (-not $HelpAction) {
             $keyPaddingLength = ($parameterDefinitions |
                 Select-Object -ExpandProperty Name |
                 Measure-Object -Property Length -Maximum |
@@ -249,12 +202,13 @@ function Get-ScriptHelp {
                 }
         } else {
             $actionDefinition = $actionDefinitions |
-                Where-Object -Property Key -EQ $Action
+                Where-Object -Property Key -EQ $HelpAction
             if (-not $actionDefinition) {
-                return [ScriptMessage]::new($invalidActionMessage, [ScriptMessageLevel]::Critical)
+                Show-ScriptMessage -Message ($invalidKeyMessageFormat -f $HelpAction) -Critical
+                return
             }
 
-            [void]$messageBuilder.AppendLine($underlineFormat -f $Action)
+            [void]$messageBuilder.AppendLine($underlineFormat -f $HelpAction)
             $messageLines = [ordered]@{
                 Description = $actionDefinition.Description
             }
@@ -281,7 +235,7 @@ function Get-ScriptHelp {
                 }
         }
 
-        return [ScriptMessage]::new($messageBuilder.ToString(), [ScriptMessageLevel]::Standard)
+        Show-ScriptMessage -Message $messageBuilder.ToString()
     }
 }
 
@@ -377,8 +331,7 @@ $actionDefinitions = @(
         NameUsage = 'The action to view help for.'
         ConnectionRequired = $false
         ScriptBuilder = {
-            $message = Get-ScriptHelp -Action $Name
-            Show-ScriptMessage -InputObject $message
+            Show-ScriptHelp -HelpAction $Name
 
             $exitCode = $Action ? 0 : 2
             [scriptblock]::Create("exit $exitCode")
@@ -446,7 +399,7 @@ $selectedActionDefinition = $actionDefinitions |
         ($null -ne $_.AlternateKey -and $_.AlternateKey -eq $Action)
     }
 if ($null -eq $selectedActionDefinition) {
-    Show-ScriptMessage -Message $invalidActionMessage -Critical
+    Show-ScriptMessage -Message ($invalidKeyMessageFormat -f $Action) -Critical
     exit 1
 }
 
