@@ -262,6 +262,10 @@
   DisplayName: SQL Server 2019 CLR Types
   Category: Programming
   Tracking: None
+- Id: Microsoft.CopilotEXE@winget
+  DisplayName: Copilot
+  Category: Utility
+  Tracking: Full
 - Id: Microsoft.DirectX@winget
   DisplayName: Microsoft DirectX
   Category: Gaming

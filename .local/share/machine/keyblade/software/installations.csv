@@ -313,6 +313,7 @@ winget,packages,Microsoft.AppInstaller@winget,User
 winget,packages,Microsoft.Aspire@winget,User
 winget,packages,Microsoft.AzureCLI@winget,Machine
 winget,packages,Microsoft.CLRTypesSQLServer.2019@winget,Machine
+winget,packages,Microsoft.CopilotEXE@winget,Machine
 winget,packages,Microsoft.DirectX@winget,User
 winget,packages,Microsoft.DotNet.DesktopRuntime.10@winget,Machine
 winget,packages,Microsoft.DotNet.Native.Runtime@winget,User
