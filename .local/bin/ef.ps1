@@ -37,6 +37,11 @@ Executes an application build prior to running the command.
 [CmdletBinding()]
 param(
     [Parameter(Position = 0)]
+    [ArgumentCompleter({
+        $wordToComplete = $args[2]
+        'add', 'apply', 'bundle', 'changes', 'context', 'help', 'list', 'remove', 'script' |
+            Where-Object { $_ -like "$wordToComplete*" }
+    })]
     [string] $Action,
 
     [Parameter(Position = 1)]
